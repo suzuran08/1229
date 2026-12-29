@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#030814">
+  <title>時空迷航：文明的試煉</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="ui"><section>正在載入遊戲……</section></div>
+  <div id="flash"></div>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script>
+    if (typeof THREE === "undefined") {
+      document.querySelector("#ui section").textContent =
+        "Three.js 載入失敗。請確認網路連線後重新整理。";
+    } else {
+      const script = document.createElement("script");
+      script.src = "./main.js";
+      script.onerror = () => {
+        document.querySelector("#ui").textContent = "找不到 main.js，請確認檔名與資料夾位置。";
+      };
+      document.body.appendChild(script);
+    }
+  </script>
+</body>
+</html>
